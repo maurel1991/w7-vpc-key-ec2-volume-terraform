@@ -17,14 +17,14 @@ resource "aws_instance" "ec2" {
 
 resource "aws_ebs_volume" "EBS" {
   availability_zone = aws_instance.ec2.availability_zone
-  size = 20
+  size              = 20
   tags = {
     Name = "Extra-volume"
   }
 }
 
 resource "aws_volume_attachment" "ebs_attachement" {
-    instance_id = aws_instance.ec2.id
-    volume_id =  aws_ebs_volume.EBS.id
-    device_name = "/dev/sdb"
+  instance_id = aws_instance.ec2.id
+  volume_id   = aws_ebs_volume.EBS.id
+  device_name = "/dev/sdb"
 }
